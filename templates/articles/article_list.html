@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Статьи</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Список статей</h1>
+        
+        <div class="nav">
+            <a href="{% url "article_create" %}" class="btn">➕ Создать новую статью</a>
+        </div>
+        
+        {% if articles %}
+            <ul class="article-list">
+                {% for article in articles %}
+                    <li class="article-item">
+                        <h2>{{ article.title }}</h2>
+                        <p>{{ article.content|truncatechars:200 }}</p>
+                        <p><small>📅 Создано: {{ article.created_at|date:"d.m.Y H:i" }}</small></p>
+                        <div>
+                            <a href="{% url "article_edit" article.pk %}" class="btn btn-edit">✏️ Редактировать</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="error">
+                😔 Статьи отсутствуют. Создайте первую!
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
